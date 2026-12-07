@@ -67,7 +67,13 @@ function render(){
   $("u").textContent=prices.updated?"Обновлено: "+new Date(prices.updated).toLocaleString("ru-RU"):"Данных пока нет";
 }
 async function load(){
-  try{[items,prices]=await Promise.all([fetch("items.json",{cache:"no-store"}).then(r=>r.json()),fetch("prices.json",{cache:"no-store"}).then(r=>r.json())])}catch{}
+    const t=Date.now();
+  try{
+    if(!cfg().tok)throw 0;
+    items=(await getFile("items.json")).data;prices=(await getFile("prices.json")).data;
+  }catch{
+    try{[items,prices]=await Promise.all([fetch("items.json?t="+t,{cache:"no-store"}).then(r=>r.json()),fetch("prices.json?t="+t,{cache:"no-store"}).then(r=>r.json())])}catch{}
+  }
   render();
 }
 
