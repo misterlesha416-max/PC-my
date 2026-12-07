@@ -1,17 +1,10 @@
-# Трекер цен Onliner (PWA, автообновление)
+# Трекер цен Onliner
 
-Как работает: GitHub Actions каждые 3 часа запускает `update.mjs`, он берёт минимальные цены
-с catalog.onliner.by и коммитит `prices.json`. Приложение (GitHub Pages) читает этот файл.
+Вставляете ссылку на товар с catalog.onliner.by → приложение добавляет его в items.json,
+запускает GitHub Actions, цена находится и появляется в списке. Дальше цены обновляются сами каждые 3 часа.
 
-## Запуск
-1. Создайте репозиторий на GitHub и загрузите все файлы (включая папку .github).
-2. Settings → Pages → Deploy from branch → main / root.
-3. Actions → update-prices → Run workflow (первый запуск вручную).
-4. Откройте https://<логин>.github.io/<репозиторий>/ и «Установить» / «На экран Домой».
-
-## Свои товары
-Правьте `items.json`: `query` — поисковая фраза Onliner, `key` (необязательно) — ключ товара
-из URL catalog.onliner.by/.../<key>, чтобы брался именно он, `target` — целевая цена (0 — без цели).
-
-## Проверка локально
-node update.mjs   (нужен Node 20 и доступ к onliner.by)
+## Токен (один раз, чтобы добавлять ссылки из приложения)
+GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token:
+- Repository access: Only select repositories → ваш репозиторий
+- Permissions → Repository: Contents = Read and write, Actions = Read and write
+Скопируйте токен (github_pat_…) и вставьте в приложении (⚙︎). Хранится только в браузере устройства.
