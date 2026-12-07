@@ -1,12 +1,5 @@
 [
  {
-  "id": "mb",
-  "name": "MSI B550 Gaming WiFi",
-  "category": "Материнская плата",
-  "query": "MSI B550 Gaming WiFi",
-  "target": 0
- },
- {
   "id": "cpu",
   "name": "AMD Ryzen 7 5700X3D",
   "category": "Процессор",
