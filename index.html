@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>Трекер цен Onliner</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#14171c;--mut:#6b7380;--bd:#e3e6ea;--up:#d93f3f;--dn:#1f9d55;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--tx:#eceff4;--mut:#8a93a1;--bd:#262b33;--up:#ff6b6b;--dn:#4cd48a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:720px;margin:0 auto;padding:16px}h1{font-size:20px;margin:4px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.sub{color:var(--mut);font-size:13px}.pr{font-size:20px;font-weight:700;text-align:right}.ch{font-size:13px;text-align:right}
+.up{color:var(--up)}.dn{color:var(--dn)}.hit{border-color:var(--dn)}a{color:inherit}
+.tot{font-size:17px;font-weight:600}button{font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:7px 12px}
+</style></head><body><main>
+<div style="display:flex;justify-content:space-between;align-items:center"><h1>💻 Цены Onliner</h1><button id="r">Обновить</button></div>
+<div class="sub" id="u"></div><div class="tot" id="t"></div><div id="l"></div></main>
+<script>
+const $=i=>document.getElementById(i),f=v=>new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2}).format(v);
+const e=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function sp(h){if(h.length<2)return"";const v=h.map(x=>x[1]),a=Math.min(...v),b=Math.max(...v),r=b-a||1,w=110,H=30;
+const d=v.map((y,i)=>(i?"L":"M")+(i/(v.length-1)*w).toFixed(1)+" "+(H-3-(y-a)/r*(H-6)).toFixed(1)).join(" ");
+return`<svg width="${w}" height="${H}"><path d="${d}" fill="none" stroke="${v.at(-1)<=v[0]?"var(--dn)":"var(--up)"}" stroke-width="2" stroke-linecap="round"/></svg>`}
+async function load(){
+  const [it,pr]=await Promise.all([fetch("items.json",{cache:"no-store"}).then(r=>r.json()),fetch("prices.json",{cache:"no-store"}).then(r=>r.json())]);
+  let sum=0,cnt=0;
+  $("l").innerHTML=it.map(i=>{const p=pr.items[i.id],h=p?.history||[];
+    if(!h.length)return`<div class="card"><div>${e(i.name)}<div class="sub">${e(i.category)} · цены ещё нет</div></div></div>`;
+    const c=h.at(-1)[1],pv=h.length>1?h.at(-2)[1]:c,d=c-pv;sum+=c;cnt++;
+    const hit=i.target&&c<=i.target;
+    return`<div class="card ${hit?"hit":""}"><div><b>${p.url&&p.url.startsWith("https://")?`<a href="${e(p.url)}" target="_blank" rel="noopener">${e(i.name)}</a>`:e(i.name)}</b>
+    <div class="sub">${e(i.category)} · мин. ${f(Math.min(...h.map(x=>x[1])))} BYN${p.offers?` · ${p.offers} предл.`:""}${i.target?` · цель ${f(i.target)}`:""}</div>${hit?'<div class="dn sub">✅ достигла цели</div>':""}</div>
+    <div><div class="pr">${f(c)}</div><div class="ch ${d>0?"up":d<0?"dn":""}">${d>0?"▲":d<0?"▼":"•"} ${f(Math.abs(d))} (${(pv?d/pv*100:0).toFixed(1)}%)</div></div>
+    <div>${sp(h)}</div><div class="sub" style="text-align:right">${h.length} зап.</div></div>`}).join("");
+  $("t").textContent=cnt?`Итого: ${f(sum)} BYN`:"";
+  $("u").textContent=pr.updated?"Обновлено: "+new Date(pr.updated).toLocaleString("ru-RU"):"Данных пока нет — запустите обновление (см. README)";
+}
+$("r").onclick=load;load();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
