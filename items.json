@@ -1,12 +1,5 @@
 [
  {
-  "id": "cpu",
-  "name": "AMD Ryzen 7 5700X3D",
-  "category": "Процессор",
-  "query": "AMD Ryzen 7 5700X3D",
-  "target": 0
- },
- {
   "url": "https://catalog.onliner.by/cpu/amd/rzn55600x"
  }
 ]
