@@ -1,12 +1,5 @@
 [
  {
-  "id": "gpu",
-  "name": "MSI GeForce RTX 3050 Ventus 2X XS White 8G OC",
-  "category": "Видеокарта",
-  "query": "MSI GeForce RTX 3050 Ventus 2X XS White 8G OC",
-  "target": 0
- },
- {
   "id": "mb",
   "name": "MSI B550 Gaming WiFi",
   "category": "Материнская плата",
